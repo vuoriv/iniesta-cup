@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FC TPS Iniesta Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, practical, a team manager's clipboard for parents on phones
+   IDEA: the TPS black-and-white striped shirt meets a matchday scoreboard; La Mancha saffron for the live moment
+   PICTURE: striped kit band with a live "nyt / seuraavaksi" scoreboard card; the schedule itself below
+   COLOUR and TYPE: white + true black stripes, saffron #d8461b for now, crocus violet #5b3a9e for matches; Saira Condensed times, Figtree text
+   LAYOUT: hero band, sticky day chips, one column timeline with large hanging times */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#f4f4f4);--mute:light-dark(#5d5d5d,#a9a9a9);
+--line:light-dark(#dcdcdc,#2e2e2e);--soft:light-dark(#f3f3f3,#151515);
+--now:#d8461b;--nowbg:light-dark(#fff1eb,#2a120a);--match:light-dark(#5b3a9e,#b9a0ef);--matchbg:light-dark(#f4f0fb,#18122a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+html{scroll-padding-top:70px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{position:relative;color:#fff;background:#000;overflow:hidden}
+.stripes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#000 0 44px,#fff 44px 88px);opacity:.13}
+.hero .wrap{position:relative;padding-top:28px;padding-bottom:26px}
+.crest{display:flex;align-items:center;gap:12px;margin-bottom:6px;font-weight:700}
+.crest svg{flex:none}
+h1{font:800 clamp(38px,9vw,56px)/1 "Saira Condensed",sans-serif;margin:6px 0 4px;text-wrap:balance}
+.sub{color:#d7d7d7;margin:0 0 18px}
+.board{background:#fff;color:#000;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.board .row{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.board .k{font:600 15px/1.2 Figtree,sans-serif;color:var(--now);white-space:nowrap}
+.board .k.nx{color:#5d5d5d}
+.board .v{font-weight:700;font-size:17px;line-height:1.3}
+.board .v small{display:block;font-weight:400;color:#5d5d5d;font-size:14px}
+.board .clock{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e3e3e3;margin-top:12px;padding-top:10px;font-size:14px;color:#5d5d5d}
+.board .clock b{font:800 22px/1 "Saira Condensed",sans-serif;color:#000}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--now);color:#fff;font:700 15px Figtree,sans-serif;cursor:pointer;margin-top:12px}
+.btn.ghost{background:#000;text-decoration:none;margin-left:6px}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.chip{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;min-width:64px;padding:4px 12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;font-size:13px;line-height:1.15;color:var(--mute)}
+.chip b{font:800 19px/1 "Saira Condensed",sans-serif;color:var(--ink)}
+.chip{position:relative}.chip.today::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--now)}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}.chip.on b{color:var(--bg)}
+section.day{padding:26px 0 8px}
+h2{font:800 30px/1.05 "Saira Condensed",sans-serif;margin:0 0 2px}
+.dnote{color:var(--mute);margin:0 0 14px;font-size:15px}
+ol{list-style:none;margin:0;padding:0}
+li.ev{display:grid;grid-template-columns:74px 1fr;gap:0 14px;position:relative;padding:12px 0 14px;border-top:1px solid var(--line)}
+.t{font:800 26px/1 "Saira Condensed",sans-serif;white-space:nowrap;padding-top:2px}
+.t small{display:block;font:600 13px/1.3 Figtree,sans-serif;color:var(--mute);margin-top:3px;white-space:normal}
+.ti{font-weight:700;font-size:17px;line-height:1.3}
+.pl{color:var(--mute);font-size:15px;margin-top:2px}
+.info{font-size:15px;margin-top:6px}
+.map{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:6px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.map svg{flex:none}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:4px}
+li.m .tag{background:var(--match);color:var(--bg)}
+li.m .ti{font:800 24px/1.1 "Saira Condensed",sans-serif}
+li.m{background:var(--matchbg);border-radius:12px;border-top:0;padding:14px 12px;margin:6px -12px}
+li.past{opacity:.5}
+li.now{background:var(--nowbg);border-radius:12px;border-top:0;padding:14px 12px;margin:6px -12px;box-shadow:inset 4px 0 0 var(--now);opacity:1}
+li.now .tag.live{background:var(--now);color:#fff}
+.tag.live{display:none}li.now .tag.live,li.next .tag.nxt{display:inline-block}
+.tag.nxt{display:none;border:1.5px solid var(--ink);padding:0 7px}
+li.next{box-shadow:inset 4px 0 0 var(--ink);padding-left:12px;margin-left:-12px}
+li.tbc .t{color:var(--mute)}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px;animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+.panel{border-top:6px solid var(--ink);margin-top:34px;padding-top:18px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font:800 24px/1.1 "Saira Condensed",sans-serif;list-style:none}
+summary::after{content:"+";margin-left:auto;font-size:28px}
+details[open] summary::after{content:"–"}
+details ul{margin:0 0 10px;padding-left:20px}
+details h3{font-size:16px;margin:16px 0 4px}
+.box{background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 12px}
+td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{white-space:nowrap;font-weight:700}
+td.r,th.r{text-align:right}tr.us td{font-weight:700;background:var(--matchbg)}
+table.st{font-variant-numeric:tabular-nums}
+.res{font:800 22px/1.2 "Saira Condensed",sans-serif;margin-top:6px}
+.res b{color:var(--match);padding:0 4px}
+.acts{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:4px}
+.acts .map{margin-top:2px}.lv{flex-basis:100%;font-size:14px;color:var(--mute);margin-top:6px}
+.map.tv{border-color:var(--match);color:var(--match)}
+h3{font-size:16px}
+footer{color:var(--mute);font-size:14px;padding:28px 0 48px}
+@media(max-width:420px){li.ev{grid-template-columns:62px 1fr;gap:0 10px}.t{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="stripes"></div>
+ <div class="wrap">
+  <div class="crest"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><path d="M2 2h30v16c0 10-7 16-15 20C9 34 2 28 2 18z" fill="#fff"/><path d="M8 2h6v33l-6-5zM20 2h6v28l-6 5z" fill="#000"/></svg>FC TPS, 2015 syntyneet pojat</div>
+  <h1>Iniesta Cup 2026 – matkan aikataulu</h1>
+  <p class="sub">Helsinki → Alicante → Albacete ja takaisin, 5.–9.12.2026. Ajat paikallista aikaa.</p>
+  <div class="board" aria-live="polite">
+   <div class="row"><span class="k" id="nowK">Nyt</span><span class="v" id="nowV">…</span></div>
+   <div class="row" style="margin-top:10px"><span class="k nx">Seuraavaksi</span><span class="v" id="nextV">…</span></div>
+   <div class="clock"><span>Espanjassa nyt <b id="esT">--:--</b></span><span>Suomessa <b id="fiT">--:--</b></span></div>
+   <button class="btn" id="go" type="button">Näytä missä ollaan</button> <a class="btn ghost" href="#lohko">Sarjataulukko</a>
+  </div>
+ </div>
+</header>
+<nav aria-label="Päivät"><div class="wrap" id="days"></div></nav>
+<main class="wrap">
+ <div id="list"></div>
+
+ <section id="lohko" class="panel">
+  <h2>Lohko 3, sarjataulukko</h2>
+  <p class="dnote">Voitto 3 p, tasapeli 1 p. Tasapisteissä ratkaisee keskinäinen ottelu, sitten maaliero. Kaksi parasta Kulta-sarjaan, sijat 3–4 Hopea-sarjaan. Tulokset päivitetty <span id="upd"></span>.</p>
+  <table class="st" id="st"></table>
+  <h3>Lohkon ottelut</h3>
+  <table class="st" id="gm"></table>
+  <div class="acts"><a class="map tv" href="https://www.youtube.com/live/Ux3WzO3WQ3Y" target="_blank" rel="noopener">Suora: Coral Fertilizantes 1</a><a class="map tv" href="https://www.youtube.com/live/6m7szs67xFM" target="_blank" rel="noopener">Suora: Coral Fertilizantes 2</a><a class="map" href="https://iniestacup.com/" target="_blank" rel="noopener">Turnauksen sivu</a></div>
+ </section>
+ <div class="panel">
+  <details>
+   <summary>Ottelut ja kentät</summary>
+   <p>Pelimuoto 7 vs 7, ottelu 2 × 15 min ja 5 min tauko. Kaikki ottelut pelataan Alba Redondon kentillä (Coral Fertilizantes 1–2, CaixaBank 1–2 ja Capitten 1–2). TPS pelaa lohkossa 3: Real Madrid, Atlético Paso ja Cristo de la Vega CF.</p>
+   <h3>Lohko, su 6.12.</h3>
+   <table><tr><th>Klo</th><th>Ottelu</th><th>Kenttä</th></tr>
+    <tr><td class="n">15:50</td><td>Real Madrid – FC TPS</td><td>Coral Fertilizantes 1</td></tr>
+    <tr><td class="n">17:30</td><td>FC TPS – Cristo de la Vega CF</td><td>Coral Fertilizantes 2</td></tr>
+    <tr><td class="n">19:10</td><td>FC TPS – Atlético Paso</td><td>Coral Fertilizantes 2</td></tr></table>
+   <h3>Jatko-ottelut, ma 7.12.</h3>
+   <table><tr><th>Klo</th><th>Sarja ja ottelu</th><th>Kenttä</th></tr>
+    <tr><td class="n">15:50</td><td>Hopea, jos TPS on lohkossa 3. tai 4.: lohkon 3 kolmas – lohkon 4 neljäs (CaixaBank 1) tai lohkon 4 kolmas – lohkon 3 neljäs (CaixaBank 2)</td><td>CaixaBank 1 / 2</td></tr>
+    <tr><td class="n">17:30</td><td>Kulta, jos TPS on lohkossa 1. tai 2.: lohkon 3 voittaja – lohkon 4 kakkonen (CaixaBank 1) tai lohkon 4 voittaja – lohkon 3 kakkonen (CaixaBank 2)</td><td>CaixaBank 1 / 2</td></tr></table>
+   <h3>Loppupelit, ti 8.12.</h3>
+   <p>Ottelut alkavat klo 9:00 ja viimeinen kierros klo 13:10 (kullan finaali). Ajat ja kentät selviävät maanantain tulosten jälkeen. Päätösseremonia klo 14:30.</p>
+  </details>
+  <details>
+   <summary>Pakkausohje</summary>
+   <p>Pakataan Norwegianin rajoitusten mukaan, joten pidetään huoli, ettei mitat ylity.</p>
+   <h3>Matkustusvaatetus</h3>
+   <ul><li>Musta harkkapaita</li><li>TPS zip -verkkatakki</li><li>TPS-verkkahousut tai vastaavat</li><li>Lenkkarit</li><li>Lippis</li><li>Halutessaan aurinkolasit ja kuulokkeet</li><li>Kevyt toppatakki tai vastaava</li></ul>
+   <h3>Reppuun (TPS-futisreppu tai vastaava)</h3>
+   <div class="box"><b>Pakattuna enintään 30 × 40 × 20 cm ja 10 kg.</b></div>
+   <ul><li>Nappikset ja säärisuojat</li><li>Pelipaita, -shortsit ja -sukat</li><li>Kerrasto peliasun alle</li><li>Vieraspelipaita</li><li><b>Tyhjä</b> vesipullo</li><li>Vaihtoalusvaatteet</li><li>Akuutit vaihtovaatteet</li><li>Passi</li><li>Eurooppalainen sairaanhoitokortti (jos löytyy)</li><li>Lompakko (jos tarve)</li><li>Puhelin ja laturi</li><li>Varavirtalähde tarvittaessa (vain käsimatkatavaroissa)</li></ul>
+   <div class="box"><b>Ei palloa, ei nesteitä</b> (myös smoothiet).</div>
+   <h3>Ruumaan menevään kassiin (TPS gym-bag tai vastaava)</h3>
+   <ul><li>Henkilökohtaiset hygieniavarusteet</li><li>Vaihtovaatteet</li></ul>
+   <p>Joukkueella on yksi yhteinen iso matkalaukku ruumassa, johon jokaiselta gym-bägillinen tavaraa. Nimetkää tarpeen mukaan varusteet, joissa ei ole pelinumeroa.</p>
+  </details>
+  <details>
+   <summary>Muuta huomioitavaa</summary>
+   <ul><li>Muistakaa voimassa oleva matkavakuutus. Vanhempiin ollaan yhteydessä, jos tietoja tarvitaan.</li>
+   <li>Huoltolaukkuun pakataan aurinkorasvaa, särkylääkettä ja muuta tarpeellista.</li>
+   <li>Ilmoittakaa joukkueenjohdolle, jos lapsen täytyy kuljettaa nestemäisiä lääkkeitä koneessa tai jos on jotain muuta tiedettävää. Ruokavaliotiedot ovat jo ajan tasalla.</li>
+   <li><b>Palauttakaa matkustuslupa ja turnauksen kuvauslupalomake joukkueenjohdolle.</b></li>
+   <li>Espanjan hätänumero on 112.</li></ul>
+  </details>
+ </div>
+ <footer>Lähteet: joukkueen aikataulu 15.10.2026 ja turnauksen ohjelma (Iniesta Cup Soliss). Ajat, joiden kohdalla lukee "vahvistetaan", voivat muuttua. Nyt/seuraavaksi päivittyy itsestään. Tulokset ja suorien lähetysten linkit päivitetään otteluiden jälkeen; lataa sivu uudelleen nähdäksesi uusimmat.</footer>
+</main>
+<script>
+{
+const pin='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+// ===== PÄIVITETTÄVÄT TIEDOT (tulokset ja jatko-ottelut) =====
+const UPDATED='la 5.12. klo 14.15';
+// Lohkon 3 tulokset: [koti, vieras], null = ei vielä pelattu
+const R={g1:null,g2:null,g3:null,g4:null,g5:null,g6:null};
+// Jatko- ja loppuottelut: teksti näkyy ottelun kohdalla, kun se tiedetään
+const P={p1:'',p2:'',p3:''};
+const G3=[
+ {id:'g1',t:'su 15:50',h:'Real Madrid',a:'FC TPS',f:'Coral Fertilizantes 1'},
+ {id:'g2',t:'su 15:50',h:'Atlético Paso',a:'Cristo de la Vega CF',f:'Coral Fertilizantes 2'},
+ {id:'g3',t:'su 17:30',h:'Real Madrid',a:'Atlético Paso',f:'Coral Fertilizantes 1'},
+ {id:'g4',t:'su 17:30',h:'FC TPS',a:'Cristo de la Vega CF',f:'Coral Fertilizantes 2'},
+ {id:'g5',t:'su 19:10',h:'Cristo de la Vega CF',a:'Real Madrid',f:'Coral Fertilizantes 1'},
+ {id:'g6',t:'su 19:10',h:'FC TPS',a:'Atlético Paso',f:'Coral Fertilizantes 2'}];
+// Turnauksen suorat lähetykset kentittäin (iniestacup.com)
+const TV={cf1:['Coral Fertilizantes 1','https://www.youtube.com/live/Ux3WzO3WQ3Y'],cf2:['Coral Fertilizantes 2','https://www.youtube.com/live/6m7szs67xFM'],cb1:['CaixaBank 1','https://www.youtube.com/live/mark66L4Kss'],cb2:['CaixaBank 2','https://www.youtube.com/live/dWzzdoG41Vs']};
+const TVK={cf1:['cf1'],cf2:['cf2'],cb:['cb1','cb2'],all:['cf1','cf2','cb1','cb2']};
+// =============================================================
+const Q={
+ hel:'Helsinki-Vantaa Airport Terminal 2',
+ alc:'Aeropuerto Alicante-Elche Miguel Hernández',
+ alcSt:'Estación de Alicante-Terminal, Av. de Salamanca, Alicante',
+ bkSt:'Burger King Estación Alicante Terminal',
+ abSt:'Estación Albacete-Los Llanos, Albacete',
+ bbAb:'B&B HOTEL Albacete, Avenida Escritor Rodrigo Rubio 11, 02006 Albacete',
+ ima:'Centro Comercial Imaginalia, Av. de la Ilustración 51, Albacete',
+ ll:'Hotel Los Llanos, Av. de España 9, 02002 Albacete',
+ ar:'Campo de fútbol Alba Redondo, Albacete',
+ ref:'Restaurante El Refugio Tiro de Pichón Albacete',
+ bbAl:'B&B HOTEL Alicante, Calle Bélgica 1, 03008 Alicante',
+ c6:'Parada bus C6 Agua Amarga Alicante',
+ arn:'Stockholm Arlanda Airport'
+};
+const D=[
+ {d:'2026-12-05',w:'La',name:'Lauantai 5.12.',note:'Lento Alicanteen ja juna Albaceteen',ev:[
+  ['10:00',0,'Saapuminen Helsinki-Vantaalle','Helsinki-Vantaa, terminaali 2','Lähtöselvitys ja mahdollinen ruokailu.','hel',2],
+  ['12:00','15:25','Lento Helsinki → Alicante','Norwegian Air Sweden D85383','Lentoaika noin 5 h 25 min. Espanjassa kello on tunnin Suomea jäljessä.','hel',2],
+  ['15:25',0,'Lento laskeutuu Alicanteen','Alicante-Elchen lentoasema (ALC)','Matkatavarat ja joukkueen yhteinen laukku haetaan hihnalta.','alc'],
+  ['16:00','16:30','Bussi rautatieasemalle','Bussi C6, lentoasema → Alicanten keskusta','C6 lähtee terminaalin edestä. Jäädään pois Alicante-Terminal-rautatieaseman kohdalla.','alcSt'],
+  ['16:30',0,'Ruokailu','Burger King, Alicanten rautatieasema',0,'bkSt'],
+  ['18:00','18:48','Juna Alicante → Albacete','OUIGO, Alicante-Terminal','Junaan noustaan Alicante-Terminal-asemalta. Matka kestää 48 min.','alcSt'],
+  ['18:48',0,'Saapuminen Albaceteen','Albacete-Los Llanos -rautatieasema',0,'abSt'],
+  ['19:00','19:30','Siirtymä hotellille','Kaupunkibussi linja E, vaihto linjaan B','Linja B kulkee Imaginalian ostoskeskukselle, josta hotellille on noin 500 m.','bbAb'],
+  ['19:30',0,'Check-in','B&B Hotel Albacete','Avenida Escritor Rodrigo Rubio 11, Imaginalian ostoskeskuksen vieressä.','bbAb'],
+  ['20:00',0,'Illallinen','Imaginalia-ostoskeskus','Kävelymatka hotellilta. Av. de la Ilustración 51.','ima'],
+  ['22:00',0,'Nukkumaan','B&B Hotel Albacete',0,'bbAb']]},
+ {d:'2026-12-06',w:'Su',name:'Sunnuntai 6.12.',note:'Hotellin vaihto ja lohko-ottelut',ev:[
+  ['9:00',0,'Herätys','B&B Hotel Albacete',0,0],
+  ['9:30',0,'Aamupala','B&B Hotel Albacete',0,'bbAb'],
+  ['12:00',0,'Lounas','Imaginalia-ostoskeskus',0,'ima'],
+  ['13:00','13:30','Siirtymä Hotel Los Llanosiin','Kaupunkibussi linja B','Hotel Los Llanos on keskustassa, Av. de España 9.','ll'],
+  ['13:30',0,'Check-in','Hotel Los Llanos',0,'ll'],
+  ['14:30','15:00','Bussikuljetus kentälle','Hotel Los Llanos → Alba Redondo','Turnauksen järjestämä bussi lähtee hotellilta.','ar'],
+  ['15:50','16:25','Real Madrid – FC TPS','Alba Redondo, kenttä Coral Fertilizantes 1','Lohko 3, ensimmäinen ottelu.','ar',1,'m','cf1','g1'],
+  ['17:30','18:05','FC TPS – Cristo de la Vega CF','Alba Redondo, kenttä Coral Fertilizantes 2','Turnauksen ohjelman mukaan vastustaja on Cristo de la Vega CF (joukkueen vanhassa aikataulussa EFB Almansa).','ar',1,'m','cf2','g4'],
+  ['19:10','19:45','FC TPS – Atlético Paso','Alba Redondo, kenttä Coral Fertilizantes 2','Lohko 3, viimeinen ottelu.','ar',1,'m','cf2','g6'],
+  ['20:00',0,'Bussi takaisin hotellille','Alba Redondo → Hotel Los Llanos',0,'ll'],
+  ['21:00',0,'Illallinen','Hotel Los Llanos',0,'ll'],
+  ['22:00',0,'Nukkumaan','Hotel Los Llanos',0,0]]},
+ {d:'2026-12-07',w:'Ma',name:'Maanantai 7.12.',note:'Jatko-ottelut iltapäivällä, sarja ratkeaa lohkosijoituksesta',ev:[
+  ['9:00',0,'Herätys','Hotel Los Llanos',0,0],
+  ['9:30',0,'Aamupala','Hotel Los Llanos','Turnauksen ohjelmassa aamupala on klo 7:45, aika vahvistetaan.','ll'],
+  ['13:20',0,'Bussi lounaalle','Bussi 3, Hotel Los Llanos → Restaurante El Refugio','Ravintola on Tiro de Pichónin alueella.','ref'],
+  ['13:35',0,'Lounas','Restaurante El Refugio (Tiro de Pichón)',0,'ref'],
+  ['14:35',0,'Bussi kentälle','Bussi 3 → Alba Redondo',0,'ar'],
+  ['15:50','16:25','Jatko-ottelu, Hopea','Alba Redondo, kenttä CaixaBank 1 tai 2','Pelataan, jos TPS sijoittuu lohkossaan 3. tai 4.','ar',1,'m','cb','p1'],
+  ['17:30','18:05','Jatko-ottelu, Kulta','Alba Redondo, kenttä CaixaBank 1 tai 2','Pelataan, jos TPS sijoittuu lohkossaan 1. tai 2.','ar',1,'m','cb','p2'],
+  ['18:15',0,'Bussi takaisin hotellille','Alba Redondo → Hotel Los Llanos','Lähtöaika riippuu viimeisestä ottelusta, vahvistetaan.','ll',1,'tbc'],
+  ['21:00',0,'Illallinen','Hotel Los Llanos',0,'ll'],
+  ['22:00',0,'Nukkumaan','Hotel Los Llanos',0,0]]},
+ {d:'2026-12-08',w:'Ti',name:'Tiistai 8.12.',note:'Loppupelit, päätösseremonia ja juna Alicanteen',ev:[
+  ['8:00',0,'Herätys ja aamupala','Hotel Los Llanos','Aika vahvistetaan: ensimmäiset ottelut alkavat jo klo 9:00.','ll',1,'tbc'],
+  ['9:00','13:45','Loppupelit','Alba Redondo','Ajat ja kentät riippuvat maanantain tuloksista. Viimeinen kierros klo 13:10.','ar',1,'m','all','p3'],
+  ['14:30',0,'Päätösseremonia','Alba Redondo','Seremonian jälkeen jaetaan eväslounas.','ar'],
+  ['15:00','15:30','Siirtyminen juna-asemalle','Kaupunkibussi linja C','Albacete-Los Llanos -rautatieasema.','abSt'],
+  ['16:00','16:48','Juna Albacete → Alicante','OUIGO, Albacete-Los Llanos',0,'abSt'],
+  ['17:00',0,'Ruokailu','Alicante, rautatieaseman lähellä',0,'alcSt'],
+  ['18:20','18:43','Siirtyminen hotellille','Alicante-Terminal → B&B Hotel Alicante','Hotelli on San Gabrielin kaupunginosassa, Calle Bélgica 1.','bbAl'],
+  ['19:00',0,'Check-in','B&B Hotel Alicante','Calle Bélgica 1, 03008 Alicante.','bbAl']]},
+ {d:'2026-12-09',w:'Ke',name:'Keskiviikko 9.12.',note:'Kotiin Tukholman kautta',ev:[
+  ['8:00',0,'Herätys','B&B Hotel Alicante',0,0],
+  ['8:30',0,'Aamupala','B&B Hotel Alicante',0,'bbAl'],
+  ['9:00',0,'Check-out','B&B Hotel Alicante',0,'bbAl'],
+  ['10:00','10:30','Bussi lentoasemalle','Bussi C6, pysäkki Agua Amarga','Pysäkille on hotellilta noin 9 min kävely Av. d\'Elx -kadulle.','c6'],
+  ['11:00',0,'Ruokailu','Burger King, Alicanten lentoasema',0,'alc'],
+  ['12:35','16:40','Lento Alicante → Tukholma','ALC → Arlanda (ARN)',0,'alc'],
+  ['17:20','19:20','Lento Tukholma → Helsinki','Arlanda → Helsinki-Vantaa','Saapumisaika on Suomen aikaa.','arn',1],
+  ['19:20',0,'Laskeutuminen Helsinki-Vantaalle','Helsinki-Vantaa','Suomen aikaa.','hel',2],
+  ['19:30','20:00','Kotimatka alkaa','Helsinki-Vantaa, saapuvat','Lapset haetaan tuloaulasta.','hel',2]]}
+];
+// build events with absolute times
+const iso=(d,t,o)=>new Date(d+'T'+t.padStart(5,'0')+':00'+(o==2?'+02:00':'+01:00'));
+const all=[];
+D.forEach((day,di)=>day.ev.forEach((e,i)=>{
+ const [t,end,ti,pl,info,q,off,kind,tv,gid]=e;
+ const o=off==2?2:1;
+ let endOff=o; if(ti.startsWith('Lento Helsinki'))endOff=1; if(ti.startsWith('Lento Tukholma'))endOff=2;
+ all.push({id:'e'+di+'_'+i,di,t,end,ti,pl,info,q,kind:kind||'',tv,gid,s:iso(day.d,t,o),e:end?iso(day.d,end,endOff):null,fi:off==2});
+}));
+all.forEach((e,i)=>{if(!e.e)e.e=all[i+1]?all[i+1].s:new Date(e.s.getTime()+3600e3)});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tvI='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+const score=g=>R[g.id]?`${R[g.id][0]}–${R[g.id][1]}`:'';
+function mx(e){let h='';const g=G3.find(x=>x.id===e.gid);
+ if(g&&R[g.id])h+=`<div class="res">${esc(g.h)} <b>${score(g)}</b> ${esc(g.a)}</div>`;
+ if(P[e.gid])h+=`<div class="res">${esc(P[e.gid])}</div>`;
+ h+='<div class="acts"><span class="lv">Suora lähetys:</span>'+(TVK[e.tv]||[]).map(k=>`<a class="map tv" href="${TV[k][1]}" target="_blank" rel="noopener">${tvI}${TV[k][0]}</a>`).join('')+'<a class="map" href="#lohko">Sarjataulukko</a></div>';
+ return h}
+function table(){
+ const T={};G3.forEach(g=>[g.h,g.a].forEach(n=>T[n]=T[n]||{n,o:0,v:0,ta:0,h:0,tm:0,pm:0,p:0}));
+ G3.forEach(g=>{const r=R[g.id];if(!r)return;const H=T[g.h],A=T[g.a];H.o++;A.o++;H.tm+=r[0];H.pm+=r[1];A.tm+=r[1];A.pm+=r[0];
+  if(r[0]>r[1]){H.v++;A.h++;H.p+=3}else if(r[0]<r[1]){A.v++;H.h++;A.p+=3}else{H.ta++;A.ta++;H.p++;A.p++}});
+ const h2h=(x,y)=>{let d=0;G3.forEach(g=>{const r=R[g.id];if(!r)return;if(g.h===x.n&&g.a===y.n)d+=Math.sign(r[0]-r[1]);if(g.h===y.n&&g.a===x.n)d+=Math.sign(r[1]-r[0])});return d};
+ const L=Object.values(T).sort((a,b)=>b.p-a.p||h2h(b,a)||(b.tm-b.pm)-(a.tm-a.pm)||b.tm-a.tm||a.pm-b.pm);
+ document.getElementById('st').innerHTML='<tr><th>#</th><th>Joukkue</th><th class="r">O</th><th class="r">V</th><th class="r">T</th><th class="r">H</th><th class="r">Maalit</th><th class="r">P</th></tr>'+
+  L.map((x,i)=>`<tr${x.n==='FC TPS'?' class="us"':''}><td>${i+1}</td><td>${esc(x.n)}</td><td class="r">${x.o}</td><td class="r">${x.v}</td><td class="r">${x.ta}</td><td class="r">${x.h}</td><td class="r">${x.tm}–${x.pm}</td><td class="r"><b>${x.p}</b></td></tr>`).join('');
+ document.getElementById('gm').innerHTML=G3.map(g=>`<tr${g.h==='FC TPS'||g.a==='FC TPS'?' class="us"':''}><td class="n">${g.t}</td><td>${esc(g.h)} – ${esc(g.a)}</td><td class="r n">${score(g)||'–'}</td></tr>`).join('');
+ document.getElementById('upd').textContent=UPDATED;
+}
+table();
+const mapU=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(Q[q]);
+document.getElementById('days').innerHTML=D.map((d,i)=>`<a class="chip" id="c${i}" href="#paiva-${i}"><span>${d.w}</span><b>${+d.d.slice(8)}.12.</b></a>`).join('')+'<a class="chip" id="c5" href="#lohko"><span>Lohko</span><b>Taulukko</b></a>';
+document.getElementById('list').innerHTML=D.map((d,di)=>`<section class="day" id="paiva-${di}"><h2>${esc(d.name)}</h2><p class="dnote">${esc(d.note)}</p><ol>${
+ all.filter(e=>e.di===di).map(e=>`<li class="ev ${e.kind}" id="${e.id}"><div class="t">${e.t}${e.end?`<small>– ${e.end}</small>`:''}${e.fi?'<small>Suomen aikaa</small>':''}</div><div>
+  <span class="tag live"><span class="pulse"></span>Nyt</span><span class="tag nxt">Seuraavaksi</span>${e.kind==='m'?' <span class="tag">Ottelu</span>':''}
+  <div class="ti">${esc(e.ti)}</div><div class="pl">${esc(e.pl)}</div>${e.info?`<div class="info">${esc(e.info)}</div>`:''}
+ ${e.kind==='m'?mx(e):''}
+  ${e.q?`<a class="map" href="${mapU(e.q)}" target="_blank" rel="noopener">${pin}Avaa kartta</a>`:''}</div></li>`).join('')}</ol></section>`).join('');
+const fmt=(tz)=>new Intl.DateTimeFormat('fi-FI',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(new Date());
+const dayKey=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+const rel=ms=>{const m=Math.round(ms/60000);if(m<60)return m+' min päästä';const h=Math.floor(m/60),r=m%60;if(h<24)return h+' h '+(r?r+' min ':'')+'päästä';return Math.round(h/24)+' pv päästä'};
+let target=null;
+function tick(){
+ const now=new Date();
+ document.getElementById('esT').textContent=fmt('Europe/Madrid');
+ document.getElementById('fiT').textContent=fmt('Europe/Helsinki');
+ let cur=null,nxt=null;
+ for(const e of all){const el=document.getElementById(e.id);el.classList.remove('now','next','past');
+  if(e.s<=now&&now<e.e&&!cur)cur=e; else if(e.e<=now)el.classList.add('past');}
+ nxt=all.find(e=>e.s>now&&e!==cur)||null;
+ if(cur)document.getElementById(cur.id).classList.add('now');
+ if(nxt)document.getElementById(nxt.id).classList.add('next');
+ const nk=document.getElementById('nowK'),nv=document.getElementById('nowV'),xv=document.getElementById('nextV');
+ if(cur){nk.textContent='Nyt';nv.innerHTML=`${esc(cur.ti)}<small>${esc(cur.pl)}</small>`}
+ else if(now<all[0].s){nk.textContent='Lähtöön';nv.innerHTML=`${rel(all[0].s-now)}<small>Kokoontuminen Helsinki-Vantaalla la 5.12. klo 10:00</small>`}
+ else {nk.textContent='Valmis';nv.innerHTML='Matka on päättynyt<small>Kiitos kaikille, nähdään kentällä!</small>'}
+ xv.innerHTML=nxt?`${esc(nxt.ti)}, klo ${nxt.t}<small>${esc(nxt.pl)} · ${rel(nxt.s-now)}</small>`:'–';
+ target=cur||nxt;
+ const k=dayKey();D.forEach((d,i)=>document.getElementById('c'+i).classList.toggle('today',d.d===k));
+}
+function jump(){if(!target)return;const el=document.getElementById(target.id);el.scrollIntoView({block:'center'});
+ setOn(target.di);lock=Date.now()+900}
+document.getElementById('go').addEventListener('click',jump);
+const secs=[...D.map((d,i)=>'paiva-'+i),'lohko'].map(id=>document.getElementById(id));
+let lock=0,onI=-1;
+function setOn(i){if(i===onI)return;onI=i;for(let k=0;k<secs.length;k++)document.getElementById('c'+k).classList.toggle('on',k===i);
+ const c=document.getElementById('c'+i);if(c){const w=c.parentNode;w.scrollTo({left:c.offsetLeft-w.clientWidth/2+c.clientWidth/2,behavior:'smooth'})}}
+function spy(){if(Date.now()<lock)return;const y=80;let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<=y)i=k});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;setOn(i)}
+document.getElementById('days').addEventListener('click',ev=>{const a=ev.target.closest('.chip');if(!a)return;setOn(+a.id.slice(1));lock=Date.now()+900});
+document.querySelectorAll('a[href="#lohko"]').forEach(a=>a.addEventListener('click',()=>{setOn(5);lock=Date.now()+900}));
+addEventListener('scroll',spy,{passive:true});document.addEventListener('scroll',spy,{passive:true});setInterval(spy,700);spy();
+tick();setInterval(tick,30000);
+if(!location.hash)setTimeout(jump,400);
+}
+</script>
+</body>
+</html>
