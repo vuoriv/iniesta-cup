@@ -163,17 +163,18 @@ footer{color:var(--mute);font-size:14px;padding:28px 0 48px}
    <li>Espanjan hätänumero on 112.</li></ul>
   </details>
  </div>
- <footer>Lähteet: joukkueen aikataulu 15.10.2026 ja turnauksen ohjelma (Iniesta Cup Soliss). Ajat, joiden kohdalla lukee "vahvistetaan", voivat muuttua. Nyt/seuraavaksi päivittyy itsestään. Tulokset ja suorien lähetysten linkit päivitetään otteluiden jälkeen; lataa sivu uudelleen nähdäksesi uusimmat.</footer>
+ <footer>Lähteet: joukkueen aikataulu 15.10.2026 ja turnauksen ohjelma (Iniesta Cup Soliss). Ajat, joiden kohdalla lukee "vahvistetaan", voivat muuttua. Nyt/seuraavaksi päivittyy itsestään. Tulokset ja suorien lähetysten linkit päivitetään otteluiden jälkeen; sivu hakee uudet tulokset itse minuutin välein.</footer>
 </main>
 <script>
 {
 const pin='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 // ===== PÄIVITETTÄVÄT TIEDOT (tulokset ja jatko-ottelut) =====
-const UPDATED='la 5.12. klo 14.15';
+// Tiedot haetaan tiedostosta results.json minuutin välein; nämä ovat varalla
+let UPDATED='la 5.12. klo 14.15';
 // Lohkon 3 tulokset: [koti, vieras], null = ei vielä pelattu
-const R={g1:null,g2:null,g3:null,g4:null,g5:null,g6:null};
+let R={g1:null,g2:null,g3:null,g4:null,g5:null,g6:null};
 // Jatko- ja loppuottelut: teksti näkyy ottelun kohdalla, kun se tiedetään
-const P={p1:'',p2:'',p3:''};
+let P={p1:'',p2:'',p3:''};
 const G3=[
  {id:'g1',t:'su 15:50',h:'Real Madrid',a:'FC TPS',f:'Coral Fertilizantes 1'},
  {id:'g2',t:'su 15:50',h:'Atlético Paso',a:'Cristo de la Vega CF',f:'Coral Fertilizantes 2'},
@@ -293,7 +294,7 @@ document.getElementById('list').innerHTML=D.map((d,di)=>`<section class="day" id
  all.filter(e=>e.di===di).map(e=>`<li class="ev ${e.kind}" id="${e.id}"><div class="t">${e.t}${e.end?`<small>– ${e.end}</small>`:''}${e.fi?'<small>Suomen aikaa</small>':''}</div><div>
   <span class="tag live"><span class="pulse"></span>Nyt</span><span class="tag nxt">Seuraavaksi</span>${e.kind==='m'?' <span class="tag">Ottelu</span>':''}
   <div class="ti">${esc(e.ti)}</div><div class="pl">${esc(e.pl)}</div>${e.info?`<div class="info">${esc(e.info)}</div>`:''}
- ${e.kind==='m'?mx(e):''}
+ ${e.kind==='m'?`<div class="mx" data-i="${all.indexOf(e)}">${mx(e)}</div>`:''}
   ${e.q?`<a class="map" href="${mapU(e.q)}" target="_blank" rel="noopener">${pin}Avaa kartta</a>`:''}</div></li>`).join('')}</ol></section>`).join('');
 const fmt=(tz)=>new Intl.DateTimeFormat('fi-FI',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(new Date());
 const dayKey=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
@@ -330,6 +331,14 @@ document.getElementById('days').addEventListener('click',ev=>{const a=ev.target.
 document.querySelectorAll('a[href="#lohko"]').forEach(a=>a.addEventListener('click',()=>{setOn(5);lock=Date.now()+900}));
 addEventListener('scroll',spy,{passive:true});document.addEventListener('scroll',spy,{passive:true});setInterval(spy,700);spy();
 tick();setInterval(tick,30000);
+let lastJ='';
+function load(){fetch('results.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+ if(t===lastJ)return;const j=JSON.parse(t);lastJ=t;
+ if(j.R)R=j.R;if(j.P)P=j.P;if(j.updated)UPDATED=j.updated;
+ table();document.querySelectorAll('.mx').forEach(el=>{el.innerHTML=mx(all[+el.dataset.i])});
+}).catch(()=>{})}
+load();setInterval(load,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();tick()}});
 if(!location.hash)setTimeout(jump,400);
 }
 </script>
