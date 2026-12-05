@@ -86,6 +86,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 12px}
 td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mute);font-weight:600}
 td.n{white-space:nowrap;font-weight:700}
+small.fi{display:block;font:600 13px/1.3 Figtree,sans-serif;color:var(--match);margin-top:3px}
 td.r,th.r{text-align:right}tr.us td{font-weight:700;background:var(--matchbg)}
 table.st{font-variant-numeric:tabular-nums}
 .res{font:800 22px/1.2 "Saira Condensed",sans-serif;margin-top:6px}
@@ -104,7 +105,7 @@ footer{color:var(--mute);font-size:14px;padding:28px 0 48px}
  <div class="wrap">
   <div class="crest"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><path d="M2 2h30v16c0 10-7 16-15 20C9 34 2 28 2 18z" fill="#fff"/><path d="M8 2h6v33l-6-5zM20 2h6v28l-6 5z" fill="#000"/></svg>FC TPS, 2015 syntyneet pojat</div>
   <h1>Iniesta Cup 2026 – matkan aikataulu</h1>
-  <p class="sub">Helsinki → Alicante → Albacete ja takaisin, 5.–9.12.2026. Ajat paikallista aikaa.</p>
+  <p class="sub">Helsinki → Alicante → Albacete ja takaisin, 5.–9.12.2026. Ajat ovat paikallista aikaa, ja Suomen aika näkyy jokaisen ajan alla. Suomessa kello on tunnin enemmän kuin Espanjassa.</p>
   <div class="board" aria-live="polite">
    <div class="row"><span class="k" id="nowK">Nyt</span><span class="v" id="nowV">…</span></div>
    <div class="row" style="margin-top:10px"><span class="k nx">Seuraavaksi</span><span class="v" id="nextV">…</span></div>
@@ -131,15 +132,15 @@ footer{color:var(--mute);font-size:14px;padding:28px 0 48px}
    <p>Pelimuoto 7 vs 7, ottelu 2 × 15 min ja 5 min tauko. Kaikki ottelut pelataan Alba Redondon kentillä (Coral Fertilizantes 1–2, CaixaBank 1–2 ja Capitten 1–2). TPS pelaa lohkossa 3: Real Madrid, Atlético Paso ja Cristo de la Vega CF.</p>
    <h3>Lohko, su 6.12.</h3>
    <table><tr><th>Klo</th><th>Ottelu</th><th>Kenttä</th></tr>
-    <tr><td class="n">15:50</td><td>Real Madrid – FC TPS</td><td>Coral Fertilizantes 1</td></tr>
-    <tr><td class="n">17:30</td><td>FC TPS – Cristo de la Vega CF</td><td>Coral Fertilizantes 2</td></tr>
-    <tr><td class="n">19:10</td><td>FC TPS – Atlético Paso</td><td>Coral Fertilizantes 2</td></tr></table>
+    <tr><td class="n">15:50<small class="fi">Suomessa 16:50</small></td><td>Real Madrid – FC TPS</td><td>Coral Fertilizantes 1</td></tr>
+    <tr><td class="n">17:30<small class="fi">Suomessa 18:30</small></td><td>FC TPS – Cristo de la Vega CF</td><td>Coral Fertilizantes 2</td></tr>
+    <tr><td class="n">19:10<small class="fi">Suomessa 20:10</small></td><td>FC TPS – Atlético Paso</td><td>Coral Fertilizantes 2</td></tr></table>
    <h3>Jatko-ottelut, ma 7.12.</h3>
    <table><tr><th>Klo</th><th>Sarja ja ottelu</th><th>Kenttä</th></tr>
-    <tr><td class="n">15:50</td><td>Hopea, jos TPS on lohkossa 3. tai 4.: lohkon 3 kolmas – lohkon 4 neljäs (CaixaBank 1) tai lohkon 4 kolmas – lohkon 3 neljäs (CaixaBank 2)</td><td>CaixaBank 1 / 2</td></tr>
-    <tr><td class="n">17:30</td><td>Kulta, jos TPS on lohkossa 1. tai 2.: lohkon 3 voittaja – lohkon 4 kakkonen (CaixaBank 1) tai lohkon 4 voittaja – lohkon 3 kakkonen (CaixaBank 2)</td><td>CaixaBank 1 / 2</td></tr></table>
+    <tr><td class="n">15:50<small class="fi">Suomessa 16:50</small></td><td>Hopea, jos TPS on lohkossa 3. tai 4.: lohkon 3 kolmas – lohkon 4 neljäs (CaixaBank 1) tai lohkon 4 kolmas – lohkon 3 neljäs (CaixaBank 2)</td><td>CaixaBank 1 / 2</td></tr>
+    <tr><td class="n">17:30<small class="fi">Suomessa 18:30</small></td><td>Kulta, jos TPS on lohkossa 1. tai 2.: lohkon 3 voittaja – lohkon 4 kakkonen (CaixaBank 1) tai lohkon 4 voittaja – lohkon 3 kakkonen (CaixaBank 2)</td><td>CaixaBank 1 / 2</td></tr></table>
    <h3>Loppupelit, ti 8.12.</h3>
-   <p>Ottelut alkavat klo 9:00 ja viimeinen kierros klo 13:10 (kullan finaali). Ajat ja kentät selviävät maanantain tulosten jälkeen. Päätösseremonia klo 14:30.</p>
+   <p>Ottelut alkavat klo 9:00 (Suomessa 10:00) ja viimeinen kierros klo 13:10 (Suomessa 14:10, kullan finaali). Ajat ja kentät selviävät maanantain tulosten jälkeen. Päätösseremonia klo 14:30 (Suomessa 15:30).</p>
   </details>
   <details>
    <summary>Pakkausohje</summary>
@@ -268,6 +269,8 @@ D.forEach((day,di)=>day.ev.forEach((e,i)=>{
  all.push({id:'e'+di+'_'+i,di,t,end,ti,pl,info,q,kind:kind||'',tv,gid,s:iso(day.d,t,o),e:end?iso(day.d,end,endOff):null,fi:off==2});
 }));
 all.forEach((e,i)=>{if(!e.e)e.e=all[i+1]?all[i+1].s:new Date(e.s.getTime()+3600e3)});
+const fiT=d=>new Intl.DateTimeFormat('fi-FI',{timeZone:'Europe/Helsinki',hour:'numeric',minute:'2-digit'}).format(d).replace('.',':');
+const plus1=t=>t.replace(/(\d+):(\d+)/,(m,h,mm)=>(+h+1)+':'+mm);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tvI='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
 const score=g=>R[g.id]?`${R[g.id][0]}–${R[g.id][1]}`:'';
@@ -284,14 +287,14 @@ function table(){
  const L=Object.values(T).sort((a,b)=>b.p-a.p||h2h(b,a)||(b.tm-b.pm)-(a.tm-a.pm)||b.tm-a.tm||a.pm-b.pm);
  document.getElementById('st').innerHTML='<tr><th>#</th><th>Joukkue</th><th class="r">O</th><th class="r">V</th><th class="r">T</th><th class="r">H</th><th class="r">Maalit</th><th class="r">P</th></tr>'+
   L.map((x,i)=>`<tr${x.n==='FC TPS'?' class="us"':''}><td>${i+1}</td><td>${esc(x.n)}</td><td class="r">${x.o}</td><td class="r">${x.v}</td><td class="r">${x.ta}</td><td class="r">${x.h}</td><td class="r">${x.tm}–${x.pm}</td><td class="r"><b>${x.p}</b></td></tr>`).join('');
- document.getElementById('gm').innerHTML=G3.map(g=>`<tr${g.h==='FC TPS'||g.a==='FC TPS'?' class="us"':''}><td class="n">${g.t}</td><td>${esc(g.h)} – ${esc(g.a)}</td><td class="r n">${score(g)||'–'}</td></tr>`).join('');
+ document.getElementById('gm').innerHTML=G3.map(g=>`<tr${g.h==='FC TPS'||g.a==='FC TPS'?' class="us"':''}><td class="n">${g.t}<small class="fi">Suomessa ${plus1(g.t)}</small></td><td>${esc(g.h)} – ${esc(g.a)}</td><td class="r n">${score(g)||'–'}</td></tr>`).join('');
  document.getElementById('upd').textContent=UPDATED;
 }
 table();
 const mapU=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(Q[q]);
 document.getElementById('days').innerHTML=D.map((d,i)=>`<a class="chip" id="c${i}" href="#paiva-${i}"><span>${d.w}</span><b>${+d.d.slice(8)}.12.</b></a>`).join('')+'<a class="chip" id="c5" href="#lohko"><span>Lohko</span><b>Taulukko</b></a>';
 document.getElementById('list').innerHTML=D.map((d,di)=>`<section class="day" id="paiva-${di}"><h2>${esc(d.name)}</h2><p class="dnote">${esc(d.note)}</p><ol>${
- all.filter(e=>e.di===di).map(e=>`<li class="ev ${e.kind}" id="${e.id}"><div class="t">${e.t}${e.end?`<small>– ${e.end}</small>`:''}${e.fi?'<small>Suomen aikaa</small>':''}</div><div>
+ all.filter(e=>e.di===di).map(e=>`<li class="ev ${e.kind}" id="${e.id}"><div class="t">${e.t}${e.end?`<small>– ${e.end}</small>`:''}${e.fi?'<small>Suomen aikaa</small>':`<small class="fi">Suomessa ${fiT(e.s)}</small>`}</div><div>
   <span class="tag live"><span class="pulse"></span>Nyt</span><span class="tag nxt">Seuraavaksi</span>${e.kind==='m'?' <span class="tag">Ottelu</span>':''}
   <div class="ti">${esc(e.ti)}</div><div class="pl">${esc(e.pl)}</div>${e.info?`<div class="info">${esc(e.info)}</div>`:''}
  ${e.kind==='m'?`<div class="mx" data-i="${all.indexOf(e)}">${mx(e)}</div>`:''}
@@ -314,7 +317,7 @@ function tick(){
  if(cur){nk.textContent='Nyt';nv.innerHTML=`${esc(cur.ti)}<small>${esc(cur.pl)}</small>`}
  else if(now<all[0].s){nk.textContent='Lähtöön';nv.innerHTML=`${rel(all[0].s-now)}<small>Kokoontuminen Helsinki-Vantaalla la 5.12. klo 10:00</small>`}
  else {nk.textContent='Valmis';nv.innerHTML='Matka on päättynyt<small>Kiitos kaikille, nähdään kentällä!</small>'}
- xv.innerHTML=nxt?`${esc(nxt.ti)}, klo ${nxt.t}<small>${esc(nxt.pl)} · ${rel(nxt.s-now)}</small>`:'–';
+ xv.innerHTML=nxt?`${esc(nxt.ti)}, klo ${nxt.t}${nxt.fi?' Suomen aikaa':` (Suomessa ${fiT(nxt.s)})`}<small>${esc(nxt.pl)} · ${rel(nxt.s-now)}</small>`:'–';
  target=cur||nxt;
  const k=dayKey();D.forEach((d,i)=>document.getElementById('c'+i).classList.toggle('today',d.d===k));
 }
