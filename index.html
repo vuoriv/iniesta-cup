@@ -124,6 +124,11 @@ footer{color:var(--mute);font-size:14px;padding:28px 0 48px}
   <table class="st" id="st"></table>
   <h3>Lohkon ottelut</h3>
   <table class="st" id="gm"></table>
+  <h2 style="margin-top:28px">Lohko 4, sarjataulukko</h2>
+  <p class="dnote">Lohkosta 4 tulevat TPS:n jatko-ottelun vastustajat. Lohkon voittaja Levante UD on TPS:n vastustaja Kulta-sarjan 16 parhaan ottelussa.</p>
+  <table class="st" id="st4"></table>
+  <h3>Lohkon 4 ottelut</h3>
+  <table class="st" id="gm4"></table>
   <div class="acts"><a class="map tv" href="https://www.youtube.com/live/Ux3WzO3WQ3Y" target="_blank" rel="noopener">Suora: Coral Fertilizantes 1</a><a class="map tv" href="https://www.youtube.com/live/6m7szs67xFM" target="_blank" rel="noopener">Suora: Coral Fertilizantes 2</a><a class="map" href="https://www.besoccer.com/competition/table/iniesta-cup" target="_blank" rel="noopener">Kaikki lohkot (BeSoccer)</a><a class="map" href="https://iniestacup.com/" target="_blank" rel="noopener">Turnauksen sivu</a></div>
  </section>
  <div class="panel">
@@ -173,9 +178,16 @@ const pin='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><p
 // Tiedot haetaan tiedostosta results.json minuutin välein; nämä ovat varalla
 let UPDATED='la 5.12. klo 14.15';
 // Lohkon 3 tulokset: [koti, vieras], null = ei vielä pelattu
-let R={g1:null,g2:null,g3:null,g4:null,g5:null,g6:null};
+let R={};
 // Jatko- ja loppuottelut: teksti näkyy ottelun kohdalla, kun se tiedetään
 let P={p1:'',p2:'',p3:''};
+const G4=[
+ {id:'h1',t:'su 15:00',h:'Levante UD',a:'La Roda UD',f:'Coral Fertilizantes 1'},
+ {id:'h2',t:'su 15:00',h:'EFB Quintanar',a:'CD Quintanar del Rey',f:'Coral Fertilizantes 2'},
+ {id:'h3',t:'su 16:40',h:'Levante UD',a:'EFB Quintanar',f:'Coral Fertilizantes 1'},
+ {id:'h4',t:'su 16:40',h:'La Roda UD',a:'CD Quintanar del Rey',f:'Coral Fertilizantes 2'},
+ {id:'h5',t:'su 18:20',h:'CD Quintanar del Rey',a:'Levante UD',f:'Coral Fertilizantes 1'},
+ {id:'h6',t:'su 18:20',h:'La Roda UD',a:'EFB Quintanar',f:'Coral Fertilizantes 2'}];
 const G3=[
  {id:'g1',t:'su 15:50',h:'Real Madrid',a:'FC TPS',f:'Coral Fertilizantes 1'},
  {id:'g2',t:'su 15:50',h:'Atlético Paso',a:'Cristo de la Vega CF',f:'Coral Fertilizantes 2'},
@@ -274,20 +286,22 @@ const plus1=t=>t.replace(/(\d+):(\d+)/,(m,h,mm)=>(+h+1)+':'+mm);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tvI='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
 const score=g=>R[g.id]?`${R[g.id][0]}–${R[g.id][1]}`:'';
-function mx(e){let h='';const g=G3.find(x=>x.id===e.gid);
+function mx(e){let h='';const g=[...G3,...G4].find(x=>x.id===e.gid);
  if(g&&R[g.id])h+=`<div class="res">${esc(g.h)} <b>${score(g)}</b> ${esc(g.a)}</div>`;
  if(P[e.gid])h+=`<div class="res">${esc(P[e.gid])}</div>`;
  h+='<div class="acts"><span class="lv">Suora lähetys:</span>'+(TVK[e.tv]||[]).map(k=>`<a class="map tv" href="${TV[k][1]}" target="_blank" rel="noopener">${tvI}${TV[k][0]}</a>`).join('')+'<a class="map" href="#lohko">Sarjataulukko</a></div>';
  return h}
-function table(){
- const T={};G3.forEach(g=>[g.h,g.a].forEach(n=>T[n]=T[n]||{n,o:0,v:0,ta:0,h:0,tm:0,pm:0,p:0}));
- G3.forEach(g=>{const r=R[g.id];if(!r)return;const H=T[g.h],A=T[g.a];H.o++;A.o++;H.tm+=r[0];H.pm+=r[1];A.tm+=r[1];A.pm+=r[0];
+function tbl(G,st,gm,hl){
+ const T={};G.forEach(g=>[g.h,g.a].forEach(n=>T[n]=T[n]||{n,o:0,v:0,ta:0,h:0,tm:0,pm:0,p:0}));
+ G.forEach(g=>{const r=R[g.id];if(!r)return;const H=T[g.h],A=T[g.a];H.o++;A.o++;H.tm+=r[0];H.pm+=r[1];A.tm+=r[1];A.pm+=r[0];
   if(r[0]>r[1]){H.v++;A.h++;H.p+=3}else if(r[0]<r[1]){A.v++;H.h++;A.p+=3}else{H.ta++;A.ta++;H.p++;A.p++}});
- const h2h=(x,y)=>{let d=0;G3.forEach(g=>{const r=R[g.id];if(!r)return;if(g.h===x.n&&g.a===y.n)d+=Math.sign(r[0]-r[1]);if(g.h===y.n&&g.a===x.n)d+=Math.sign(r[1]-r[0])});return d};
+ const h2h=(x,y)=>{let d=0;G.forEach(g=>{const r=R[g.id];if(!r)return;if(g.h===x.n&&g.a===y.n)d+=Math.sign(r[0]-r[1]);if(g.h===y.n&&g.a===x.n)d+=Math.sign(r[1]-r[0])});return d};
  const L=Object.values(T).sort((a,b)=>b.p-a.p||h2h(b,a)||(b.tm-b.pm)-(a.tm-a.pm)||b.tm-a.tm||a.pm-b.pm);
- document.getElementById('st').innerHTML='<tr><th>#</th><th>Joukkue</th><th class="r">O</th><th class="r">V</th><th class="r">T</th><th class="r">H</th><th class="r">Maalit</th><th class="r">P</th></tr>'+
-  L.map((x,i)=>`<tr${x.n==='FC TPS'?' class="us"':''}><td>${i+1}</td><td>${esc(x.n)}</td><td class="r">${x.o}</td><td class="r">${x.v}</td><td class="r">${x.ta}</td><td class="r">${x.h}</td><td class="r">${x.tm}–${x.pm}</td><td class="r"><b>${x.p}</b></td></tr>`).join('');
- document.getElementById('gm').innerHTML=G3.map(g=>`<tr${g.h==='FC TPS'||g.a==='FC TPS'?' class="us"':''}><td class="n">${g.t}<small class="fi">Suomessa ${plus1(g.t)}</small></td><td>${esc(g.h)} – ${esc(g.a)}</td><td class="r n">${score(g)||'–'}</td></tr>`).join('');
+ document.getElementById(st).innerHTML='<tr><th>#</th><th>Joukkue</th><th class="r">O</th><th class="r">V</th><th class="r">T</th><th class="r">H</th><th class="r">Maalit</th><th class="r">P</th></tr>'+
+  L.map((x,i)=>`<tr${x.n===hl?' class="us"':''}><td>${i+1}</td><td>${esc(x.n)}</td><td class="r">${x.o}</td><td class="r">${x.v}</td><td class="r">${x.ta}</td><td class="r">${x.h}</td><td class="r">${x.tm}–${x.pm}</td><td class="r"><b>${x.p}</b></td></tr>`).join('');
+ document.getElementById(gm).innerHTML=G.map(g=>`<tr${g.h===hl||g.a===hl?' class="us"':''}><td class="n">${g.t}<small class="fi">Suomessa ${plus1(g.t)}</small></td><td>${esc(g.h)} – ${esc(g.a)}</td><td class="r n">${score(g)||'–'}</td></tr>`).join('');
+ }
+function table(){tbl(G3,'st','gm','FC TPS');tbl(G4,'st4','gm4','Levante UD');
  document.getElementById('upd').textContent=UPDATED;
 }
 table();
