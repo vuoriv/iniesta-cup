@@ -321,9 +321,9 @@ function tick(){
  target=cur||nxt;
  const k=dayKey();D.forEach((d,i)=>document.getElementById('c'+i).classList.toggle('today',d.d===k));
 }
-function jump(){if(!target)return;const el=document.getElementById(target.id);el.scrollIntoView({block:'center'});
+function jump(inst){if(!target)return;const el=document.getElementById(target.id);const nav=document.querySelector('nav').offsetHeight;window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-nav-12),behavior:inst===true?'instant':'smooth'});
  setOn(target.di);lock=Date.now()+900}
-document.getElementById('go').addEventListener('click',jump);
+document.getElementById('go').addEventListener('click',()=>jump());
 const secs=[...D.map((d,i)=>'paiva-'+i),'lohko'].map(id=>document.getElementById(id));
 let lock=0,onI=-1;
 function setOn(i){if(i===onI)return;onI=i;for(let k=0;k<secs.length;k++)document.getElementById('c'+k).classList.toggle('on',k===i);
@@ -342,7 +342,9 @@ function load(){fetch('results.json?t='+Date.now(),{cache:'no-store'}).then(r=>r
 }).catch(()=>{})}
 load();setInterval(load,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();tick()}});
-if(!location.hash)setTimeout(jump,400);
+let autoDone=false;
+function autoJump(){if(autoDone||location.hash||scrollY>40)return;autoDone=true;jump(true)}
+if(!location.hash){(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(autoJump,150));addEventListener('load',()=>setTimeout(autoJump,150));setTimeout(autoJump,1500)}
 }
 </script>
 </body>
