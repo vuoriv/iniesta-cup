@@ -1,1 +1,410 @@
-{"updated": "ma 7.12. klo 14.55", "R": {"g1": [7, 0], "g2": [0, 2], "g3": [21, 0], "g4": [1, 0], "g5": [0, 9], "g6": [8, 0], "h1": [6, 0], "h2": [1, 0], "h3": [2, 0], "h4": [0, 2], "h5": [0, 7], "h6": [2, 3], "k1": null}, "P": {"p1": "", "p2": "", "p3": "Voitto Levantesta: Kullan puolivälierä klo 9:50 (Suomessa 10:50), Coral Fertilizantes 2. Tappio: sijoitusottelu klo 10:40 (Suomessa 11:40), CaixaBank 2."}}
+{
+"updated": "ma 7.12. klo 15.10",
+"R": {
+"g1": [
+7,
+0
+],
+"g2": [
+0,
+2
+],
+"g3": [
+21,
+0
+],
+"g4": [
+1,
+0
+],
+"g5": [
+0,
+9
+],
+"g6": [
+8,
+0
+],
+"h1": [
+6,
+0
+],
+"h2": [
+1,
+0
+],
+"h3": [
+2,
+0
+],
+"h4": [
+0,
+2
+],
+"h5": [
+0,
+7
+],
+"h6": [
+2,
+3
+]
+},
+"P": {
+"p1": "",
+"p2": "",
+"p3": "Voitto Levantesta: Kullan puolivälierä klo 9:50 (Suomessa 10:50), Coral Fertilizantes 2. Tappio: sijoitusottelu klo 10:40 (Suomessa 11:40), CaixaBank 2."
+},
+"KO": [
+{
+"r": "Kulta, 16 parhaan ottelut, ma 7.12.",
+"m": [
+[
+"OO1",
+"17:30",
+"Coral Fertilizantes 1",
+"Rayo Vallecano",
+"Hellín Promesas",
+null
+],
+[
+"OO2",
+"17:30",
+"Coral Fertilizantes 2",
+"Elche CF",
+"CD AV Industria",
+null
+],
+[
+"OO3",
+"17:30",
+"CaixaBank 1",
+"Real Madrid",
+"EFB Quintanar",
+null
+],
+[
+"OO4",
+"17:30",
+"CaixaBank 2",
+"Levante UD",
+"FC TPS",
+null
+],
+[
+"OO5",
+"18:20",
+"Coral Fertilizantes 1",
+"FC Barcelona",
+"EFB Ciudad Real",
+null
+],
+[
+"OO6",
+"18:20",
+"Coral Fertilizantes 2",
+"Sevilla FC",
+"Albacete Balompié",
+null
+],
+[
+"OO7",
+"18:20",
+"CaixaBank 1",
+"Valencia CF",
+"Iniesta Academy Barcelona",
+null
+],
+[
+"OO8",
+"18:20",
+"CaixaBank 2",
+"Real Betis",
+"EFB Tomelloso",
+null
+]
+]
+},
+{
+"r": "Kulta, puolivälierät, ti 8.12.",
+"m": [
+[
+"CO1",
+"9:50",
+"Coral Fertilizantes 1",
+"Voittaja OO1",
+"Voittaja OO2",
+null
+],
+[
+"CO2",
+"9:50",
+"Coral Fertilizantes 2",
+"Voittaja OO3",
+"Voittaja OO4",
+null
+],
+[
+"CO3",
+"9:50",
+"CaixaBank 1",
+"Voittaja OO5",
+"Voittaja OO6",
+null
+],
+[
+"CO4",
+"9:50",
+"CaixaBank 2",
+"Voittaja OO7",
+"Voittaja OO8",
+null
+]
+]
+},
+{
+"r": "Kulta, sijoitusottelut, ti 8.12.",
+"m": [
+[
+"",
+"10:40",
+"CaixaBank 1",
+"Häviäjä OO1",
+"Häviäjä OO2",
+null
+],
+[
+"",
+"10:40",
+"CaixaBank 2",
+"Häviäjä OO3",
+"Häviäjä OO4",
+null
+],
+[
+"",
+"10:40",
+"Capitten 1",
+"Häviäjä OO5",
+"Häviäjä OO6",
+null
+],
+[
+"",
+"10:40",
+"Capitten 2",
+"Häviäjä OO7",
+"Häviäjä OO8",
+null
+]
+]
+},
+{
+"r": "Kulta, välierät ja mitaliottelut, ti 8.12.",
+"m": [
+[
+"SO1",
+"11:30",
+"Coral Fertilizantes 1",
+"Voittaja CO1",
+"Voittaja CO2",
+null
+],
+[
+"SO2",
+"11:30",
+"Coral Fertilizantes 2",
+"Voittaja CO3",
+"Voittaja CO4",
+null
+],
+[
+"3/4",
+"12:20",
+"CaixaBank 1",
+"Häviäjä SO1",
+"Häviäjä SO2",
+null
+],
+[
+"Finaali",
+"13:10",
+"Coral Fertilizantes 1",
+"Voittaja SO1",
+"Voittaja SO2",
+null
+]
+]
+},
+{
+"r": "Hopea, 16 parhaan ottelut, ma 7.12.",
+"m": [
+[
+"OP1",
+"15:50",
+"Coral Fertilizantes 1",
+"UB Conquense",
+"CD Imaginalia",
+null
+],
+[
+"OP2",
+"15:50",
+"Coral Fertilizantes 2",
+"Iniesta Academy Japan",
+"Iniesta Academy Kuwait",
+null
+],
+[
+"OP3",
+"15:50",
+"CaixaBank 1",
+"Cristo de la Vega CF",
+"La Roda UD",
+null
+],
+[
+"OP4",
+"15:50",
+"CaixaBank 2",
+"CD Quintanar del Rey",
+"Atlético Paso",
+null
+],
+[
+"OP5",
+"16:40",
+"Coral Fertilizantes 1",
+"Mahd Academy",
+"CF Les Franqueses",
+null
+],
+[
+"OP6",
+"16:40",
+"Coral Fertilizantes 2",
+"EFB Alcázar San Juan",
+"Iniesta Academy Dubai",
+null
+],
+[
+"OP7",
+"16:40",
+"CaixaBank 1",
+"CD Toledo",
+"CD Guadalajara",
+null
+],
+[
+"OP8",
+"16:40",
+"CaixaBank 2",
+"Olímpico Villarrobledo",
+"Mérida FA",
+null
+]
+]
+},
+{
+"r": "Hopea, jatko, ti 8.12.",
+"m": [
+[
+"CP1",
+"9:00",
+"Coral Fertilizantes 1",
+"Voittaja OP1",
+"Voittaja OP2",
+null
+],
+[
+"CP2",
+"9:00",
+"Coral Fertilizantes 2",
+"Voittaja OP3",
+"Voittaja OP4",
+null
+],
+[
+"CP3",
+"9:00",
+"CaixaBank 1",
+"Voittaja OP5",
+"Voittaja OP6",
+null
+],
+[
+"CP4",
+"9:00",
+"CaixaBank 2",
+"Voittaja OP7",
+"Voittaja OP8",
+null
+],
+[
+"",
+"9:00",
+"Capitten 1",
+"Häviäjä OP1",
+"Häviäjä OP2",
+null
+],
+[
+"",
+"9:00",
+"Capitten 2",
+"Häviäjä OP3",
+"Häviäjä OP4",
+null
+],
+[
+"",
+"9:50",
+"Capitten 1",
+"Häviäjä OP5",
+"Häviäjä OP6",
+null
+],
+[
+"",
+"9:50",
+"Capitten 2",
+"Häviäjä OP7",
+"Häviäjä OP8",
+null
+],
+[
+"SP1",
+"10:40",
+"Coral Fertilizantes 1",
+"Voittaja CP1",
+"Voittaja CP2",
+null
+],
+[
+"SP2",
+"10:40",
+"Coral Fertilizantes 2",
+"Voittaja CP3",
+"Voittaja CP4",
+null
+],
+[
+"3/4",
+"11:30",
+"Capitten 1",
+"Häviäjä SP1",
+"Häviäjä SP2",
+null
+],
+[
+"Finaali",
+"12:20",
+"Coral Fertilizantes 2",
+"Voittaja SP1",
+"Voittaja SP2",
+null
+]
+]
+}
+]
+}
