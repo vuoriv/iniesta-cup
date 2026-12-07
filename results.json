@@ -1,5 +1,5 @@
 {
-"updated": "ma 7.12. klo 18.35",
+"updated": "ma 7.12. klo 18.55",
 "R": {
 "g1": [
 7,
@@ -53,7 +53,7 @@
 "P": {
 "p1": "",
 "p2": "",
-"p3": "Voitto Levantesta: Kullan puolivälierä klo 9:50 (Suomessa 10:50), Coral Fertilizantes 2. Tappio: sijoitusottelu klo 10:40 (Suomessa 11:40), CaixaBank 2."
+"p3": ""
 },
 "KO": [
 {
@@ -95,7 +95,10 @@ null
 "CaixaBank 2",
 "Levante UD",
 "FC TPS",
-null
+[
+6,
+1
+]
 ],
 [
 "OO5",
@@ -147,7 +150,7 @@ null
 "9:50",
 "Coral Fertilizantes 2",
 "Real Madrid",
-"Voittaja OO4",
+"Levante UD",
 null
 ],
 [
@@ -180,11 +183,11 @@ null
 null
 ],
 [
-"",
+"SIJ2",
 "10:40",
 "CaixaBank 2",
 "EFB Quintanar",
-"Häviäjä OO4",
+"FC TPS",
 null
 ],
 [
