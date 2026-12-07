@@ -142,8 +142,7 @@ footer{color:var(--mute);font-size:14px;padding:28px 0 48px}
     <tr><td class="n">19:10<small class="fi">Suomessa 20:10</small></td><td>FC TPS – Atlético Paso</td><td>Coral Fertilizantes 2</td></tr></table>
    <h3>Jatko-ottelut, ma 7.12.</h3>
    <table><tr><th>Klo</th><th>Sarja ja ottelu</th><th>Kenttä</th></tr>
-    <tr><td class="n">15:50<small class="fi">Suomessa 16:50</small></td><td>Hopea, jos TPS on lohkossa 3. tai 4.: lohkon 3 kolmas – lohkon 4 neljäs (CaixaBank 1) tai lohkon 4 kolmas – lohkon 3 neljäs (CaixaBank 2)</td><td>CaixaBank 1 / 2</td></tr>
-    <tr><td class="n">17:30<small class="fi">Suomessa 18:30</small></td><td>Kulta, jos TPS on lohkossa 1. tai 2.: lohkon 3 voittaja – lohkon 4 kakkonen (CaixaBank 1) tai lohkon 4 voittaja – lohkon 3 kakkonen (CaixaBank 2)</td><td>CaixaBank 1 / 2</td></tr></table>
+    <tr><td class="n">17:30<small class="fi">Suomessa 18:30</small></td><td>Kulta, 16 parhaan ottelu: Levante UD – FC TPS</td><td>CaixaBank 2</td></tr></table>
    <h3>Loppupelit, ti 8.12.</h3>
    <p>Ottelut alkavat klo 9:00 (Suomessa 10:00) ja viimeinen kierros klo 13:10 (Suomessa 14:10, kullan finaali). Ajat ja kentät selviävät maanantain tulosten jälkeen. Päätösseremonia klo 14:30 (Suomessa 15:30).</p>
   </details>
@@ -197,7 +196,7 @@ const G3=[
  {id:'g6',t:'su 19:10',h:'FC TPS',a:'Atlético Paso',f:'Coral Fertilizantes 2'}];
 // Turnauksen suorat lähetykset kentittäin (iniestacup.com)
 const TV={cf1:['Coral Fertilizantes 1','https://www.youtube.com/live/Ux3WzO3WQ3Y'],cf2:['Coral Fertilizantes 2','https://www.youtube.com/live/6m7szs67xFM'],cb1:['CaixaBank 1','https://www.youtube.com/live/mark66L4Kss'],cb2:['CaixaBank 2','https://www.youtube.com/live/dWzzdoG41Vs']};
-const TVK={cf1:['cf1'],cf2:['cf2'],cb:['cb1','cb2'],all:['cf1','cf2','cb1','cb2']};
+const TVK={cf1:['cf1'],cf2:['cf2'],cb2:['cb2'],cb:['cb1','cb2'],all:['cf1','cf2','cb1','cb2']};
 // =============================================================
 const Q={
  hel:'Helsinki-Vantaa Airport Terminal 2',
@@ -240,14 +239,13 @@ const D=[
   ['20:00',0,'Bussi takaisin hotellille','Alba Redondo → Hotel Los Llanos',0,'ll'],
   ['21:00',0,'Illallinen','Hotel Los Llanos',0,'ll'],
   ['22:00',0,'Nukkumaan','Hotel Los Llanos',0,0]]},
- {d:'2026-12-07',w:'Ma',name:'Maanantai 7.12.',note:'Jatko-ottelut iltapäivällä, sarja ratkeaa lohkosijoituksesta',ev:[
+ {d:'2026-12-07',w:'Ma',name:'Maanantai 7.12.',note:'Kulta-sarjan 16 parhaan ottelu Levantea vastaan',ev:[
   ['9:00',0,'Herätys','Hotel Los Llanos',0,0],
   ['9:30',0,'Aamupala','Hotel Los Llanos','Turnauksen ohjelmassa aamupala on klo 7:45, aika vahvistetaan.','ll'],
   ['13:20',0,'Bussi lounaalle','Bussi 3, Hotel Los Llanos → Restaurante El Refugio','Ravintola on Tiro de Pichónin alueella.','ref'],
   ['13:35',0,'Lounas','Restaurante El Refugio (Tiro de Pichón)',0,'ref'],
   ['14:35',0,'Bussi kentälle','Bussi 3 → Alba Redondo',0,'ar'],
-  ['15:50','16:25','Jatko-ottelu, Hopea','Alba Redondo, kenttä CaixaBank 1 tai 2','Pelataan, jos TPS sijoittuu lohkossaan 3. tai 4.','ar',1,'m','cb','p1'],
-  ['17:30','18:05','Jatko-ottelu, Kulta','Alba Redondo, kenttä CaixaBank 1 tai 2','Pelataan, jos TPS sijoittuu lohkossaan 1. tai 2.','ar',1,'m','cb','p2'],
+  ['17:30','18:05','Levante UD – FC TPS','Alba Redondo, kenttä CaixaBank 2','Kulta-sarja, 16 parhaan ottelu. TPS oli lohkossaan toinen ja Levante lohkon 4 voittaja. Voittaja jatkaa tiistaina Kullan puolivälieriin.','ar',1,'m','cb2','k1'],
   ['18:15',0,'Bussi takaisin hotellille','Alba Redondo → Hotel Los Llanos','Lähtöaika riippuu viimeisestä ottelusta, vahvistetaan.','ll',1,'tbc'],
   ['21:00',0,'Illallinen','Hotel Los Llanos',0,'ll'],
   ['22:00',0,'Nukkumaan','Hotel Los Llanos',0,0]]},
@@ -286,7 +284,7 @@ const plus1=t=>t.replace(/(\d+):(\d+)/,(m,h,mm)=>(+h+1)+':'+mm);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tvI='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
 const score=g=>R[g.id]?`${R[g.id][0]}–${R[g.id][1]}`:'';
-function mx(e){let h='';const g=[...G3,...G4].find(x=>x.id===e.gid);
+function mx(e){let h='';const g=[...G3,...G4,{id:'k1',h:'Levante UD',a:'FC TPS'}].find(x=>x.id===e.gid);
  if(g&&R[g.id])h+=`<div class="res">${esc(g.h)} <b>${score(g)}</b> ${esc(g.a)}</div>`;
  if(P[e.gid])h+=`<div class="res">${esc(P[e.gid])}</div>`;
  h+='<div class="acts"><span class="lv">Suora lähetys:</span>'+(TVK[e.tv]||[]).map(k=>`<a class="map tv" href="${TV[k][1]}" target="_blank" rel="noopener">${tvI}${TV[k][0]}</a>`).join('')+'<a class="map" href="#lohko">Sarjataulukko</a></div>';
