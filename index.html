@@ -135,16 +135,10 @@ footer{color:var(--mute);font-size:14px;padding:28px 0 48px}
   <details>
    <summary>Ottelut ja kentät</summary>
    <p>Pelimuoto 7 vs 7, ottelu 2 × 15 min ja 5 min tauko. Kaikki ottelut pelataan Alba Redondon kentillä (Coral Fertilizantes 1–2, CaixaBank 1–2 ja Capitten 1–2). TPS pelaa lohkossa 3: Real Madrid, Atlético Paso ja Cristo de la Vega CF.</p>
-   <h3>Lohko, su 6.12.</h3>
-   <table><tr><th>Klo</th><th>Ottelu</th><th>Kenttä</th></tr>
-    <tr><td class="n">15:50<small class="fi">Suomessa 16:50</small></td><td>Real Madrid – FC TPS</td><td>Coral Fertilizantes 1</td></tr>
-    <tr><td class="n">17:30<small class="fi">Suomessa 18:30</small></td><td>FC TPS – Cristo de la Vega CF</td><td>Coral Fertilizantes 2</td></tr>
-    <tr><td class="n">19:10<small class="fi">Suomessa 20:10</small></td><td>FC TPS – Atlético Paso</td><td>Coral Fertilizantes 2</td></tr></table>
-   <h3>Jatko-ottelut, ma 7.12.</h3>
-   <table><tr><th>Klo</th><th>Sarja ja ottelu</th><th>Kenttä</th></tr>
-    <tr><td class="n">17:30<small class="fi">Suomessa 18:30</small></td><td>Kulta, 16 parhaan ottelu: Levante UD – FC TPS</td><td>CaixaBank 2</td></tr></table>
+   <h3>TPS:n ottelut</h3>
+   <table class="st" id="om"></table>
    <h3>Loppupelit, ti 8.12.</h3>
-   <p>Ottelut alkavat klo 9:00 (Suomessa 10:00) ja viimeinen kierros klo 13:10 (Suomessa 14:10, kullan finaali). Ajat ja kentät selviävät maanantain tulosten jälkeen. Päätösseremonia klo 14:30 (Suomessa 15:30).</p>
+   <p>Ottelut alkavat klo 9:00 (Suomessa 10:00). Jos TPS voittaa Levanten, se pelaa Kullan puolivälierän klo 9:50 (Suomessa 10:50) kentällä Coral Fertilizantes 2 ottelun Real Madrid – EFB Quintanar voittajaa vastaan. Välierät ovat klo 11:30 ja Kullan finaali klo 13:10 (Suomessa 14:10). Jos TPS häviää, se pelaa sijoitusottelun klo 10:40 (Suomessa 11:40) kentällä CaixaBank 2 ottelun Real Madrid – EFB Quintanar häviäjää vastaan. Päätösseremonia klo 14:30 (Suomessa 15:30).</p>
   </details>
   <details>
    <summary>Pakkausohje</summary>
@@ -300,6 +294,8 @@ function tbl(G,st,gm,hl){
  document.getElementById(gm).innerHTML=G.map(g=>`<tr${g.h===hl||g.a===hl?' class="us"':''}><td class="n">${g.t}<small class="fi">Suomessa ${plus1(g.t)}</small></td><td>${esc(g.h)} – ${esc(g.a)}</td><td class="r n">${score(g)||'–'}</td></tr>`).join('');
  }
 function table(){tbl(G3,'st','gm','FC TPS');tbl(G4,'st4','gm4','Levante UD');
+ const OM=[['su','15:50','Lohko 3','g1','Real Madrid','FC TPS','Coral Fertilizantes 1'],['su','17:30','Lohko 3','g4','FC TPS','Cristo de la Vega CF','Coral Fertilizantes 2'],['su','19:10','Lohko 3','g6','FC TPS','Atlético Paso','Coral Fertilizantes 2'],['ma','17:30','Kulta, 16 parhaan','k1','Levante UD','FC TPS','CaixaBank 2']].concat(window.OMX||[]);
+ document.getElementById('om').innerHTML='<tr><th>Klo</th><th>Ottelu</th><th>Kenttä</th><th class="r">Tulos</th></tr>'+OM.map(o=>{const r=R[o[3]];return `<tr><td class="n">${o[0]} ${o[1]}<small class="fi">Suomessa ${plus1(o[1])}</small></td><td>${esc(o[4])} – ${esc(o[5])}<small style="display:block;color:var(--mute)">${esc(o[2])}</small></td><td>${esc(o[6])}</td><td class="r n">${r?r[0]+'–'+r[1]:'–'}</td></tr>`}).join('');
  document.getElementById('upd').textContent=UPDATED;
 }
 table();
