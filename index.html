@@ -344,21 +344,25 @@ function setOn(i){if(i===onI)return;onI=i;for(let k=0;k<secs.length;k++)document
  const c=document.getElementById('c'+i);if(c){const w=c.parentNode;w.scrollTo({left:c.offsetLeft-w.clientWidth/2+c.clientWidth/2,behavior:'smooth'})}}
 function spy(){if(Date.now()<lock)return;const y=80;let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<=y)i=k});
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;setOn(i)}
-document.getElementById('days').addEventListener('click',ev=>{const a=ev.target.closest('.chip');if(!a)return;setOn(+a.id.slice(1));lock=Date.now()+900});
-document.querySelectorAll('a[href="#lohko"]').forEach(a=>a.addEventListener('click',()=>{setOn(5);lock=Date.now()+900}));
+document.getElementById('days').addEventListener('click',ev=>{const a=ev.target.closest('.chip');if(!a)return;ev.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight-4,behavior:'smooth'});setOn(+a.id.slice(1));lock=Date.now()+900});
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href="#lohko"]');if(!a||a.closest('#days'))return;ev.preventDefault();const t=document.getElementById('lohko');window.scrollTo({top:t.getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight-4,behavior:'smooth'});setOn(5);lock=Date.now()+900});
 addEventListener('scroll',spy,{passive:true});document.addEventListener('scroll',spy,{passive:true});setInterval(spy,700);spy();
 tick();setInterval(tick,30000);
 let lastJ='';
 function load(){fetch('results.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
  if(t===lastJ)return;const j=JSON.parse(t);lastJ=t;
  if(j.R)R=j.R;if(j.P)P=j.P;if(j.updated)UPDATED=j.updated;
- table();document.querySelectorAll('.mx').forEach(el=>{el.innerHTML=mx(all[+el.dataset.i])});
+ table();document.querySelectorAll('.mx').forEach(el=>{el.innerHTML=mx(all[+el.dataset.i])});if(autoN)autoJump();
 }).catch(()=>{})}
 load();setInterval(load,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();tick()}});
-let autoDone=false;
-function autoJump(){if(autoDone||location.hash||scrollY>40)return;autoDone=true;jump(true)}
-if(!location.hash){(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(autoJump,150));addEventListener('load',()=>setTimeout(autoJump,150));setTimeout(autoJump,1500)}
+try{history.scrollRestoration='manual'}catch(_){}
+let touched=false,autoN=0;
+['touchstart','wheel','keydown','mousedown'].forEach(t=>addEventListener(t,()=>{touched=true},{passive:true,once:true}));
+const keepHash=()=>location.hash==='#lohko';
+function autoJump(){if(touched||keepHash())return;autoN++;jump(true)}
+if(location.hash&&!keepHash()){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}
+if(!keepHash()){(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(autoJump,150));addEventListener('load',()=>setTimeout(autoJump,150));setTimeout(autoJump,1500)}
 }
 </script>
 </body>
