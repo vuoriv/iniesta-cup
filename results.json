@@ -1,5 +1,5 @@
 {
-"updated": "ma 7.12. klo 16.45",
+"updated": "ma 7.12. klo 18.35",
 "R": {
 "g1": [
 7,
@@ -73,7 +73,10 @@ null
 "Coral Fertilizantes 2",
 "Elche CF",
 "CD AV Industria",
-null
+[
+9,
+1
+]
 ],
 [
 "OO3",
@@ -81,7 +84,10 @@ null
 "CaixaBank 1",
 "Real Madrid",
 "EFB Quintanar",
-null
+[
+6,
+0
+]
 ],
 [
 "OO4",
@@ -133,14 +139,14 @@ null
 "9:50",
 "Coral Fertilizantes 1",
 "Voittaja OO1",
-"Voittaja OO2",
+"Elche CF",
 null
 ],
 [
 "CO2",
 "9:50",
 "Coral Fertilizantes 2",
-"Voittaja OO3",
+"Real Madrid",
 "Voittaja OO4",
 null
 ],
@@ -170,14 +176,14 @@ null
 "10:40",
 "CaixaBank 1",
 "Häviäjä OO1",
-"Häviäjä OO2",
+"CD AV Industria",
 null
 ],
 [
 "",
 "10:40",
 "CaixaBank 2",
-"Häviäjä OO3",
+"EFB Quintanar",
 "Häviäjä OO4",
 null
 ],
