@@ -1,5 +1,5 @@
 {
-"updated": "ti 8.12. klo 11.45",
+"updated": "ti 8.12. klo 12.45",
 "R": {
 "g1": [
 7,
@@ -242,7 +242,10 @@ null
 "Coral Fertilizantes 1",
 "Elche CF",
 "Levante UD",
-null
+[
+2,
+1
+]
 ],
 [
 "SO2",
@@ -250,22 +253,25 @@ null
 "Coral Fertilizantes 2",
 "FC Barcelona",
 "EFB Tomelloso",
-null
+[
+7,
+0
+]
 ],
 [
 "3/4",
 "12:20",
 "CaixaBank 1",
-"Häviäjä SO1",
-"Häviäjä SO2",
+"Levante UD",
+"EFB Tomelloso",
 null
 ],
 [
 "Finaali",
 "13:10",
 "Coral Fertilizantes 1",
-"Voittaja SO1",
-"Voittaja SO2",
+"Elche CF",
+"FC Barcelona",
 null
 ]
 ]
