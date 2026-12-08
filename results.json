@@ -1,5 +1,5 @@
 {
-"updated": "ti 8.12. klo 9.55",
+"updated": "ti 8.12. klo 10.45",
 "R": {
 "g1": [
 7,
@@ -179,7 +179,11 @@ null
 "CaixaBank 2",
 "Valencia CF",
 "EFB Tomelloso",
-null
+[
+0,
+0,
+"rp 2–3"
+]
 ]
 ]
 },
@@ -236,7 +240,7 @@ null
 "11:30",
 "Coral Fertilizantes 2",
 "Voittaja CO3",
-"Voittaja CO4",
+"EFB Tomelloso",
 null
 ],
 [
