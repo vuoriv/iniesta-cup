@@ -1,5 +1,5 @@
 {
-"updated": "ti 8.12. klo 10.45",
+"updated": "ti 8.12. klo 11.45",
 "R": {
 "g1": [
 7,
@@ -163,7 +163,10 @@ null
 "Coral Fertilizantes 2",
 "Real Madrid",
 "Levante UD",
-null
+[
+2,
+3
+]
 ],
 [
 "CO3",
@@ -171,7 +174,10 @@ null
 "CaixaBank 1",
 "FC Barcelona",
 "Sevilla FC",
-null
+[
+3,
+1
+]
 ],
 [
 "CO4",
@@ -204,7 +210,10 @@ null
 "CaixaBank 2",
 "EFB Quintanar",
 "FC TPS",
-null
+[
+0,
+4
+]
 ],
 [
 "",
@@ -231,15 +240,15 @@ null
 "SO1",
 "11:30",
 "Coral Fertilizantes 1",
-"Voittaja CO1",
-"Voittaja CO2",
+"Elche CF",
+"Levante UD",
 null
 ],
 [
 "SO2",
 "11:30",
 "Coral Fertilizantes 2",
-"Voittaja CO3",
+"FC Barcelona",
 "EFB Tomelloso",
 null
 ],
