@@ -1,5 +1,5 @@
 {
-"updated": "ma 7.12. klo 21.35",
+"updated": "ti 8.12. klo 9.55",
 "R": {
 "g1": [
 7,
@@ -361,7 +361,10 @@ null
 "Coral Fertilizantes 1",
 "UB Conquense",
 "Iniesta Academy Kuwait",
-null
+[
+1,
+0
+]
 ],
 [
 "CP2",
@@ -369,7 +372,11 @@ null
 "Coral Fertilizantes 2",
 "Cristo de la Vega CF",
 "CD Quintanar del Rey",
-null
+[
+2,
+2,
+"rp 1–3"
+]
 ],
 [
 "CP3",
@@ -377,7 +384,11 @@ null
 "CaixaBank 1",
 "Mahd Academy",
 "Iniesta Academy Dubai",
-null
+[
+2,
+2,
+"rp 1–3"
+]
 ],
 [
 "CP4",
@@ -385,7 +396,10 @@ null
 "CaixaBank 2",
 "CD Guadalajara",
 "Olímpico Villarrobledo",
-null
+[
+2,
+1
+]
 ],
 [
 "",
@@ -423,16 +437,16 @@ null
 "SP1",
 "10:40",
 "Coral Fertilizantes 1",
-"Voittaja CP1",
-"Voittaja CP2",
+"UB Conquense",
+"CD Quintanar del Rey",
 null
 ],
 [
 "SP2",
 "10:40",
 "Coral Fertilizantes 2",
-"Voittaja CP3",
-"Voittaja CP4",
+"Iniesta Academy Dubai",
+"CD Guadalajara",
 null
 ],
 [
